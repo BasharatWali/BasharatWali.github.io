@@ -1,8 +1,17 @@
 {
   "_help": "Optional per-repo overrides, keyed by repo name. Any repo not listed here still appears, using its GitHub description/README. Keys: order, title, category, highlight, summary, tags, image, image_fit (cover|contain), image_bg, hide.",
 
-  "TableTalk_CodeGen": {
+  "XrayTarteeb": {
     "order": 1,
+    "title": "XrayTarteeb: Chest X-ray TB Triage",
+    "summary": "Sorts a hospital's chest X-ray reading queue so likely TB and other abnormal films are read first. A frozen TorchXRayVision DenseNet-121 feeds a small TB head, with quality checks, DICOM, REST and FHIR interfaces, and on-premise CPU inference so no patient data leaves the hospital.",
+    "category": "Medical Imaging",
+    "highlight": "AUC 0.833 on 8,064 unseen TBX11K films (external test)",
+    "tags": ["TorchXRayVision", "PyTorch", "Gradio", "DICOM", "FHIR"]
+  },
+
+  "TableTalk_CodeGen": {
+    "order": 2,
     "title": "TableTalk CodeGen",
     "category": "LLMs & NLP",
     "highlight": "75.94 on DataBench, rank 13 on the SemEval-2025 Task 8 leaderboard",
@@ -11,7 +20,7 @@
     "image_bg": "#303030"
   },
   "Parkinson_Disease_Detection": {
-    "order": 2,
+    "order": 3,
     "title": "Parkinson's Disease Detection from MRI",
     "summary": "Registers 3D T1-weighted brain MRI to the PD25 atlas, extracts radiomic features from subcortical structures, and separates Parkinson's patients from healthy controls with SVM feature selection and a Random Forest. Served through a small Flask app.",
     "category": "Medical Imaging",
@@ -21,14 +30,14 @@
     "image_bg": "#000000"
   },
   "Time-Series-Based-Crop-Type-Mapping": {
-    "order": 3,
+    "order": 4,
     "title": "Crop Type Mapping from Sentinel-2",
     "category": "Remote Sensing",
     "highlight": "Six-month Sentinel-2 series turned into a full 2021 crop map (GeoTIFF + Earth Engine)",
     "tags": ["TensorFlow", "U-Net", "Sentinel Hub", "rasterio", "Earth Engine"]
   },
   "Underwater-Image-Enhancement": {
-    "order": 4,
+    "order": 5,
     "title": "Underwater Image Enhancement",
     "category": "Computer Vision",
     "highlight": "DIRS-CLAHS reproduced and extended, scored on UIEB with PSNR, SSIM, UIQM and UCIQE",
@@ -37,14 +46,14 @@
     "image_bg": "#ffffff"
   },
   "Medicine_Rec_System": {
-    "order": 5,
+    "order": 6,
     "title": "Drug Recommendation with Biomedical BERT",
     "category": "LLMs & NLP",
     "highlight": "LSH, SimHash and FAISS compared on speed and match quality",
     "tags": ["PubMedBERT", "ClinicalBERT", "FAISS", "LSH"]
   },
   "Multi-Purpose-MLP-Classification-Regression": {
-    "order": 6,
+    "order": 7,
     "title": "Multi-Task MLP: Age, Gender and Ethnicity",
     "category": "Deep Learning",
     "highlight": "One network, three heads; about 75% gender accuracy on the test set",
