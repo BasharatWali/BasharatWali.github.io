@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-18T12:34:23Z",
+  "generated_at": "2026-11-27T08:12:25Z",
   "user": "BasharatWali",
   "rules": {
     "exclude": [],
@@ -32,7 +32,7 @@
         ]
       },
       {
-        "name": "Medical Imaging",
+        "name": "Medical imaging",
         "keywords": [
           "medical",
           "mri",
@@ -53,7 +53,7 @@
         ]
       },
       {
-        "name": "Remote Sensing",
+        "name": "Remote sensing",
         "keywords": [
           "remote sensing",
           "satellite",
@@ -68,7 +68,7 @@
         ]
       },
       {
-        "name": "Computer Vision",
+        "name": "Computer vision",
         "keywords": [
           "computer vision",
           "vision",
@@ -85,20 +85,53 @@
         ]
       }
     ],
-    "default_category": "Machine Learning"
+    "default_category": "Machine learning"
   },
   "projects": [
+    {
+      "name": "XrayTarteeb",
+      "url": "https://github.com/BasharatWali/XrayTarteeb",
+      "homepage": "https://huggingface.co/spaces/basharatwali/XrayTarteeb",
+      "title": "XrayTarteeb: chest X-ray TB triage",
+      "summary": "Sorts a hospital's chest X-ray reading queue so likely TB and other abnormal films are read first. A frozen TorchXRayVision DenseNet-121 feeds a small TB head, with quality checks, DICOM, REST and FHIR interfaces, and on-premise CPU inference so no patient data leaves the hospital.",
+      "image": "https://raw.githubusercontent.com/BasharatWali/XrayTarteeb/main/docs/images/demo_space.png",
+      "image_fit": "cover",
+      "image_bg": null,
+      "category": "Medical imaging",
+      "highlight": null,
+      "result": {
+        "value": "AUC 0.833",
+        "on": "untouched external test, TBX11K"
+      },
+      "tags": [
+        "TorchXRayVision",
+        "PyTorch",
+        "Gradio",
+        "DICOM",
+        "FHIR"
+      ],
+      "language": "Jupyter Notebook",
+      "stars": 0,
+      "created_at": "2026-11-26T10:06:42Z",
+      "pushed_at": "2026-11-26T12:31:38Z",
+      "featured": true,
+      "order": 1
+    },
     {
       "name": "TableTalk_CodeGen",
       "url": "https://github.com/BasharatWali/TableTalk_CodeGen",
       "homepage": null,
       "title": "TableTalk CodeGen",
-      "summary": "CodeLlama-7B-Instruct fine-tuned with QLoRA to answer natural-language questions about tables. Instead of answering directly, the model writes a single line of pandas code, which is then run against the table to produce the answer.",
+      "summary": "QLoRA fine-tuned CodeLlama-7B that answers questions about tables by writing pandas code. Rank 13 on SemEval-2025 Task 8.",
       "image": "https://raw.githubusercontent.com/BasharatWali/TableTalk_CodeGen/main/assets/train_loss_final.png",
-      "image_fit": "contain",
-      "image_bg": "#303030",
+      "image_fit": "cover",
+      "image_bg": null,
       "category": "LLMs & NLP",
-      "highlight": "75.94 on DataBench, rank 13 on the SemEval-2025 Task 8 leaderboard",
+      "highlight": null,
+      "result": {
+        "value": "DataBench 75.94",
+        "on": "SemEval-2025 Task 8 leaderboard, rank 13"
+      },
       "tags": [
         "CodeLlama-7B",
         "QLoRA",
@@ -111,19 +144,23 @@
       "created_at": "2025-03-11T09:00:30Z",
       "pushed_at": "2026-10-31T13:28:02Z",
       "featured": true,
-      "order": 1
+      "order": 2
     },
     {
       "name": "Parkinson_Disease_Detection",
       "url": "https://github.com/BasharatWali/Parkinson_Disease_Detection",
       "homepage": null,
-      "title": "Parkinson's Disease Detection from MRI",
+      "title": "Parkinson's disease detection from MRI",
       "summary": "Registers 3D T1-weighted brain MRI to the PD25 atlas, extracts radiomic features from subcortical structures, and separates Parkinson's patients from healthy controls with SVM feature selection and a Random Forest. Served through a small Flask app.",
       "image": "https://raw.githubusercontent.com/BasharatWali/Parkinson_Disease_Detection/main/assets/registration_and_masking.png",
-      "image_fit": "contain",
-      "image_bg": "#000000",
-      "category": "Medical Imaging",
-      "highlight": "0.96 accuracy and 0.98 ROC AUC on 148 held-out scans",
+      "image_fit": "cover",
+      "image_bg": null,
+      "category": "Medical imaging",
+      "highlight": null,
+      "result": {
+        "value": "Accuracy 0.96, AUC 0.98",
+        "on": "148 held-out scans"
+      },
       "tags": [
         "ANTsPy",
         "PyRadiomics",
@@ -135,19 +172,20 @@
       "created_at": "2025-01-27T07:19:41Z",
       "pushed_at": "2026-11-14T16:10:23Z",
       "featured": true,
-      "order": 2
+      "order": 3
     },
     {
       "name": "Time-Series-Based-Crop-Type-Mapping",
       "url": "https://github.com/BasharatWali/Time-Series-Based-Crop-Type-Mapping",
       "homepage": null,
-      "title": "Crop Type Mapping from Sentinel-2",
-      "summary": "Pixel-wise crop-type mapping of Ontario farmland from a six-month Sentinel-2 time series, using a U-Net that shares 2D convolutions across months and pools over time.",
+      "title": "Crop-type mapping from Sentinel-2",
+      "summary": "Crop-type mapping of Ontario farmland from a six-month Sentinel-2 time series with a temporal U-Net in TensorFlow.",
       "image": "https://raw.githubusercontent.com/BasharatWali/Time-Series-Based-Crop-Type-Mapping/main/assets/prediction_2021.png",
       "image_fit": "cover",
       "image_bg": null,
-      "category": "Remote Sensing",
-      "highlight": "Six-month Sentinel-2 series turned into a full 2021 crop map (GeoTIFF + Earth Engine)",
+      "category": "Remote sensing",
+      "highlight": "Full 2021 crop map exported as GeoTIFF and viewed in Earth Engine",
+      "result": null,
       "tags": [
         "TensorFlow",
         "U-Net",
@@ -160,19 +198,20 @@
       "created_at": "2025-01-29T11:10:50Z",
       "pushed_at": "2026-10-28T09:57:50Z",
       "featured": true,
-      "order": 3
+      "order": 4
     },
     {
       "name": "Underwater-Image-Enhancement",
       "url": "https://github.com/BasharatWali/Underwater-Image-Enhancement",
       "homepage": null,
-      "title": "Underwater Image Enhancement",
-      "summary": "A classical, non-learning image-processing pipeline for enhancing underwater photographs. The project reproduces the DIRS-CLAHS method (Ghani & Isa, 2015) as a baseline and extends it with Colour Attenuation Compensation, adaptive CLAHE and Multi-Scale…",
+      "title": "Underwater image enhancement",
+      "summary": "Underwater image enhancement: DIRS-CLAHS reproduced and extended with colour compensation, adaptive CLAHE and MSRCR, scored on UIEB.",
       "image": "https://raw.githubusercontent.com/BasharatWali/Underwater-Image-Enhancement/main/assets/improved_pipeline_example.png",
-      "image_fit": "contain",
-      "image_bg": "#ffffff",
-      "category": "Computer Vision",
-      "highlight": "DIRS-CLAHS reproduced and extended, scored on UIEB with PSNR, SSIM, UIQM and UCIQE",
+      "image_fit": "cover",
+      "image_bg": null,
+      "category": "Computer vision",
+      "highlight": "Scored on the UIEB benchmark with PSNR, SSIM, UIQM and UCIQE",
+      "result": null,
       "tags": [
         "OpenCV",
         "scikit-image",
@@ -184,19 +223,20 @@
       "created_at": "2025-03-06T07:27:33Z",
       "pushed_at": "2026-10-31T19:13:51Z",
       "featured": true,
-      "order": 4
+      "order": 5
     },
     {
       "name": "Medicine_Rec_System",
       "url": "https://github.com/BasharatWali/Medicine_Rec_System",
       "homepage": null,
-      "title": "Drug Recommendation with Biomedical BERT",
-      "summary": "A retrieval-based medicine recommendation system. Drug and disease descriptions are embedded with PubMedBERT and ClinicalBERT, and a disease or symptom query is matched to the closest medications with Locality-Sensitive Hashing (LSH), SimHash and FAISS.",
+      "title": "Drug recommendation with biomedical BERT",
+      "summary": "Medicine recommendation from symptom queries using PubMedBERT and ClinicalBERT embeddings, comparing LSH, SimHash and FAISS search.",
       "image": "https://raw.githubusercontent.com/BasharatWali/Medicine_Rec_System/main/assets/query_recommendation_example.png",
       "image_fit": "cover",
       "image_bg": null,
       "category": "LLMs & NLP",
       "highlight": "LSH, SimHash and FAISS compared on speed and match quality",
+      "result": null,
       "tags": [
         "PubMedBERT",
         "ClinicalBERT",
@@ -208,19 +248,23 @@
       "created_at": "2025-01-29T11:30:23Z",
       "pushed_at": "2026-10-31T19:00:38Z",
       "featured": true,
-      "order": 5
+      "order": 6
     },
     {
       "name": "Multi-Purpose-MLP-Classification-Regression",
       "url": "https://github.com/BasharatWali/Multi-Purpose-MLP-Classification-Regression",
       "homepage": null,
-      "title": "Multi-Task MLP: Age, Gender and Ethnicity",
-      "summary": "A single PyTorch multilayer perceptron that predicts gender (binary classification), ethnicity (5-class classification) and age (regression) from 48 × 48 grayscale face images at the same time.",
+      "title": "Multi-task MLP for age, gender and ethnicity",
+      "summary": "One PyTorch MLP that jointly predicts age, gender and ethnicity from 48×48 face images.",
       "image": "https://raw.githubusercontent.com/BasharatWali/Multi-Purpose-MLP-Classification-Regression/main/assets/confusion_matrix_gender.png",
-      "image_fit": "contain",
-      "image_bg": "#ffffff",
-      "category": "Deep Learning",
-      "highlight": "One network, three heads; about 75% gender accuracy on the test set",
+      "image_fit": "cover",
+      "image_bg": null,
+      "category": "Deep learning",
+      "highlight": null,
+      "result": {
+        "value": "Gender accuracy 75.0%",
+        "on": "held-out test set, 788 of 1,050 faces"
+      },
       "tags": [
         "PyTorch",
         "Multi-task learning"
@@ -230,7 +274,27 @@
       "created_at": "2026-10-31T14:16:53Z",
       "pushed_at": "2026-10-31T14:33:19Z",
       "featured": true,
-      "order": 6
+      "order": 7
+    },
+    {
+      "name": "PD-SliceLeak",
+      "url": "https://github.com/BasharatWali/PD-SliceLeak",
+      "homepage": null,
+      "title": "PD-SliceLeak",
+      "summary": "Slice-level leakage and sex shortcuts in 2D MRI classification of Parkinson's disease",
+      "image": null,
+      "image_fit": "cover",
+      "image_bg": null,
+      "category": "Medical imaging",
+      "highlight": null,
+      "result": null,
+      "tags": [],
+      "language": null,
+      "stars": 0,
+      "created_at": "2026-11-26T20:50:53Z",
+      "pushed_at": "2026-11-26T21:00:49Z",
+      "featured": false,
+      "order": null
     }
   ]
 }

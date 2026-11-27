@@ -1,12 +1,13 @@
 {
-  "_help": "Optional per-repo overrides, keyed by repo name. Any repo not listed here still appears, using its GitHub description/README. Keys: order, title, category, highlight, summary, tags, image, image_fit (cover|contain), image_bg, hide.",
+  "_help": "Optional per-repo overrides, keyed by repo name. Any repo not listed here still appears, using its GitHub description/README. Keys: order, title, category, summary, tags, image, hide, and either result {value, on} for a measured result (value = metric and number, on = what it was measured on) or highlight (one plain line) for anything else.",
 
   "XrayTarteeb": {
     "order": 1,
-    "title": "XrayTarteeb: Chest X-ray TB Triage",
+    "title": "XrayTarteeb: chest X-ray TB triage",
     "summary": "Sorts a hospital's chest X-ray reading queue so likely TB and other abnormal films are read first. A frozen TorchXRayVision DenseNet-121 feeds a small TB head, with quality checks, DICOM, REST and FHIR interfaces, and on-premise CPU inference so no patient data leaves the hospital.",
-    "category": "Medical Imaging",
-    "highlight": "AUC 0.833 on 8,064 unseen TBX11K films (external test)",
+    "image": "https://raw.githubusercontent.com/BasharatWali/XrayTarteeb/main/docs/images/demo_space.png",
+    "category": "Medical imaging",
+    "result": { "value": "AUC 0.833", "on": "untouched external test, TBX11K" },
     "tags": ["TorchXRayVision", "PyTorch", "Gradio", "DICOM", "FHIR"]
   },
 
@@ -14,51 +15,43 @@
     "order": 2,
     "title": "TableTalk CodeGen",
     "category": "LLMs & NLP",
-    "highlight": "75.94 on DataBench, rank 13 on the SemEval-2025 Task 8 leaderboard",
-    "tags": ["CodeLlama-7B", "QLoRA", "PEFT", "TRL", "pandas"],
-    "image_fit": "contain",
-    "image_bg": "#303030"
+    "result": { "value": "DataBench 75.94", "on": "SemEval-2025 Task 8 leaderboard, rank 13" },
+    "tags": ["CodeLlama-7B", "QLoRA", "PEFT", "TRL", "pandas"]
   },
   "Parkinson_Disease_Detection": {
     "order": 3,
-    "title": "Parkinson's Disease Detection from MRI",
+    "title": "Parkinson's disease detection from MRI",
     "summary": "Registers 3D T1-weighted brain MRI to the PD25 atlas, extracts radiomic features from subcortical structures, and separates Parkinson's patients from healthy controls with SVM feature selection and a Random Forest. Served through a small Flask app.",
-    "category": "Medical Imaging",
-    "highlight": "0.96 accuracy and 0.98 ROC AUC on 148 held-out scans",
-    "tags": ["ANTsPy", "PyRadiomics", "scikit-learn", "Flask"],
-    "image_fit": "contain",
-    "image_bg": "#000000"
+    "category": "Medical imaging",
+    "result": { "value": "Accuracy 0.96, AUC 0.98", "on": "148 held-out scans" },
+    "tags": ["ANTsPy", "PyRadiomics", "scikit-learn", "Flask"]
   },
   "Time-Series-Based-Crop-Type-Mapping": {
     "order": 4,
-    "title": "Crop Type Mapping from Sentinel-2",
-    "category": "Remote Sensing",
-    "highlight": "Six-month Sentinel-2 series turned into a full 2021 crop map (GeoTIFF + Earth Engine)",
+    "title": "Crop-type mapping from Sentinel-2",
+    "category": "Remote sensing",
+    "highlight": "Full 2021 crop map exported as GeoTIFF and viewed in Earth Engine",
     "tags": ["TensorFlow", "U-Net", "Sentinel Hub", "rasterio", "Earth Engine"]
   },
   "Underwater-Image-Enhancement": {
     "order": 5,
-    "title": "Underwater Image Enhancement",
-    "category": "Computer Vision",
-    "highlight": "DIRS-CLAHS reproduced and extended, scored on UIEB with PSNR, SSIM, UIQM and UCIQE",
-    "tags": ["OpenCV", "scikit-image", "CLAHE", "MSRCR"],
-    "image_fit": "contain",
-    "image_bg": "#ffffff"
+    "title": "Underwater image enhancement",
+    "category": "Computer vision",
+    "highlight": "Scored on the UIEB benchmark with PSNR, SSIM, UIQM and UCIQE",
+    "tags": ["OpenCV", "scikit-image", "CLAHE", "MSRCR"]
   },
   "Medicine_Rec_System": {
     "order": 6,
-    "title": "Drug Recommendation with Biomedical BERT",
+    "title": "Drug recommendation with biomedical BERT",
     "category": "LLMs & NLP",
     "highlight": "LSH, SimHash and FAISS compared on speed and match quality",
     "tags": ["PubMedBERT", "ClinicalBERT", "FAISS", "LSH"]
   },
   "Multi-Purpose-MLP-Classification-Regression": {
     "order": 7,
-    "title": "Multi-Task MLP: Age, Gender and Ethnicity",
-    "category": "Deep Learning",
-    "highlight": "One network, three heads; about 75% gender accuracy on the test set",
-    "tags": ["PyTorch", "Multi-task learning"],
-    "image_fit": "contain",
-    "image_bg": "#ffffff"
+    "title": "Multi-task MLP for age, gender and ethnicity",
+    "category": "Deep learning",
+    "result": { "value": "Gender accuracy 75.0%", "on": "held-out test set, 788 of 1,050 faces" },
+    "tags": ["PyTorch", "Multi-task learning"]
   }
 }

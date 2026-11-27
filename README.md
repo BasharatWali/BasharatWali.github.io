@@ -11,7 +11,7 @@ Source for my portfolio at **https://basharatwali.github.io**. It's a static sit
 
 | File | What to change |
 |---|---|
-| `data/overrides.json` | Per-repo title, order, category, highlight (headline result), tags, image fit |
+| `data/overrides.json` | Per-repo title, order, category, summary, tags, image, and either `result` (`value` plus what it was measured `on`) or a one-line `highlight` |
 | `data/config.json` | Repos to exclude, auto-category keywords, the "New" badge window |
 | `index.html` | Hero, skills, about and contact text |
 

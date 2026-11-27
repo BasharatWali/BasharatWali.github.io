@@ -154,6 +154,7 @@ def build_project(repo):
         "image_bg": None,
         "category": categorize(repo, readme_title),
         "highlight": None,
+        "result": None,
         "tags": [t.replace("-", " ") for t in repo.get("topics", [])][:5],
         "language": repo.get("language"),
         "stars": repo.get("stargazers_count", 0),

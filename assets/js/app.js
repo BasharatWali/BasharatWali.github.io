@@ -8,11 +8,6 @@
 
   const USER = "BasharatWali";
   const API = "https://api.github.com";
-  const LANG_COLORS = {
-    "Jupyter Notebook": "#DA5B0B", Python: "#3572A5", JavaScript: "#f1e05a", TypeScript: "#3178c6",
-    HTML: "#e34c26", CSS: "#563d7c", "C++": "#f34b7d", C: "#555555", Java: "#b07219", R: "#198CE7",
-    MATLAB: "#e16737", Shell: "#89e051", Go: "#00ADD8", Rust: "#dea584", Dockerfile: "#384d54",
-  };
 
   const grid = document.getElementById("project-grid");
   const filtersEl = document.getElementById("filters");
@@ -22,6 +17,8 @@
   let projects = [];
   let rules = { exclude: [], hide_topic: "hide-from-portfolio", hide_archived: true, new_badge_days: 45, categories: [], default_category: "Projects" };
   let activeFilter = "All";
+  let snapshotDate = null;
+  let entered = false;
 
   /* ---------- helpers ---------- */
   const fmtDate = (iso) => new Date(iso).toLocaleDateString("en-GB", { month: "short", year: "numeric" });
@@ -109,10 +106,9 @@
       title: t && t.length <= 70 ? t : prettyName(repo.name),
       summary: repo.description || readme.summary || "",
       image: readme.image || null,
-      image_fit: "cover",
-      image_bg: null,
       category: categorize(repo, t),
       highlight: null,
+      result: null,
       tags: (repo.topics || []).slice(0, 5).map((x) => x.replace(/-/g, " ")),
       language: repo.language,
       stars: repo.stargazers_count,
@@ -149,58 +145,59 @@
       b.addEventListener("click", () => { activeFilter = c; renderFilters(); renderGrid(); });
       return b;
     }));
-    document.getElementById("count-projects").textContent = projects.length;
-    document.getElementById("count-domains").textContent = Object.keys(counts).length;
   }
 
-  function card(p, i) {
+  function card(p, i, wide) {
     const node = tpl.content.firstElementChild.cloneNode(true);
-    node.style.animationDelay = `${Math.min(i, 8) * 50}ms`;
+    if (wide) node.classList.add("card--wide");
+    node.style.animationDelay = `${Math.min(i, 5) * 40}ms`;
 
     const media = node.querySelector(".card__media");
-    media.href = p.url;
     const img = media.querySelector("img");
     if (p.image) {
+      media.href = p.url;
       img.src = p.image;
-      if (p.image_fit === "contain") media.classList.add("is-contain");
-      if (p.image_bg) media.style.background = p.image_bg;
-      img.addEventListener("error", () => { img.remove(); media.classList.add("is-empty"); media.textContent = initials(p.title); }, { once: true });
+      img.addEventListener("load", () => { if (img.naturalHeight > img.naturalWidth * 1.1) media.classList.add("is-portrait"); }, { once: true });
+      img.addEventListener("error", () => { media.remove(); node.classList.remove("card--wide"); node.classList.add("card--text"); }, { once: true });
     } else {
-      img.remove();
-      media.classList.add("is-empty");
-      media.textContent = initials(p.title);
+      media.remove();
+      node.classList.remove("card--wide");
+      node.classList.add("card--text");
     }
 
-    node.querySelector(".card__cat").textContent = p.category;
-    if (daysSince(p.created_at) <= (rules.new_badge_days || 45)) node.querySelector(".badge-new").hidden = false;
+    const isNew = daysSince(p.created_at) <= (rules.new_badge_days || 45);
+    node.querySelector(".card__meta").textContent = isNew ? `${p.category} · New` : p.category;
 
     const titleLink = node.querySelector(".card__title a");
     titleLink.href = p.url;
     titleLink.textContent = p.title;
 
     node.querySelector(".card__summary").textContent = p.summary || "Details coming soon. See the repository for the code.";
-    if (p.highlight) {
-      const h = node.querySelector(".card__highlight");
-      h.textContent = p.highlight;
-      h.hidden = false;
+
+    const result = node.querySelector(".card__result");
+    if (p.result && p.result.value) {
+      result.querySelector(".card__value").textContent = p.result.value;
+      result.querySelector(".card__on").textContent = p.result.on || "";
+      result.hidden = false;
+    } else if (p.highlight) {
+      result.classList.add("is-note");
+      result.querySelector(".card__value").textContent = p.highlight;
+      result.querySelector(".card__on").remove();
+      result.hidden = false;
     }
 
     const tags = node.querySelector(".card__tags");
-    (p.tags || []).forEach((t) => { const li = document.createElement("li"); li.textContent = t; tags.append(li); });
+    if (p.tags && p.tags.length) tags.textContent = p.tags.join(" · ");
+    else tags.remove();
 
-    if (p.language) {
-      node.querySelector(".lang__dot").style.background = LANG_COLORS[p.language] || "var(--muted)";
-      node.querySelector(".lang__name").textContent = p.language === "Jupyter Notebook" ? "Jupyter" : p.language;
-    } else {
-      node.querySelector(".lang").remove();
-    }
-    const date = node.querySelector(".card__date");
-    date.textContent = fmtDate(p.pushed_at);
-    date.title = `Last updated ${new Date(p.pushed_at).toLocaleDateString("en-GB")}`;
+    const lang = p.language === "Jupyter Notebook" ? "Jupyter" : p.language;
+    const stamp = node.querySelector(".card__stamp");
+    stamp.textContent = [lang, fmtDate(p.pushed_at)].filter(Boolean).join(" · ");
+    stamp.title = `Last updated ${new Date(p.pushed_at).toLocaleDateString("en-GB")}`;
 
     const links = node.querySelector(".card__links");
     if (p.homepage) links.append(link(p.homepage, "Demo"));
-    links.append(link(p.url, "Code →"));
+    links.append(link(p.url, "Code"));
     return node;
   }
 
@@ -210,20 +207,23 @@
     return a;
   }
 
-  function initials(title) {
-    return title.split(/\s+/).filter((w) => /^[A-Za-z]/.test(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
-  }
-
   function renderGrid() {
     const list = activeFilter === "All" ? projects : projects.filter((p) => p.category === activeFilter);
-    grid.replaceChildren(...list.map(card));
+    // The first project gets a wide card in the full list, so the grid has a lead
+    grid.replaceChildren(...list.map((p, i) => card(p, i, activeFilter === "All" && i === 0 && !!p.image)));
+    if (!entered) {
+      entered = true;
+      grid.classList.add("is-entering");
+      setTimeout(() => grid.classList.remove("is-entering"), 900);
+    }
   }
 
   function render() { renderFilters(); renderGrid(); }
 
-  function setSync(text, live) {
-    syncEl.textContent = text;
-    syncEl.classList.toggle("is-live", !!live);
+  function setSync(live) {
+    const n = `${projects.length} ${projects.length === 1 ? "repository" : "repositories"}`;
+    syncEl.textContent = live ? `Live from GitHub · ${n}` : `Snapshot from ${snapshotDate} · ${n}`;
+    syncEl.classList.toggle("is-live", live);
   }
 
   /* ---------- data flow ---------- */
@@ -234,9 +234,10 @@
       const data = await res.json();
       rules = { ...rules, ...(data.rules || {}) };
       projects = sortProjects(data.projects || []);
-      document.getElementById("build-info").textContent = `site built ${fmtDate(data.generated_at)} · auto-synced with GitHub`;
-      setSync(`snapshot ${new Date(data.generated_at).toLocaleDateString("en-GB")}`, false);
+      snapshotDate = new Date(data.generated_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+      document.getElementById("build-info").textContent = `Built ${snapshotDate}, synced with GitHub`;
       render();
+      setSync(false);
       return true;
     } catch (e) {
       return false;
@@ -262,13 +263,13 @@
     }
     projects = sortProjects([...projects.filter((p) => liveNames.has(p.name)), ...fresh]);
     render();
-    setSync("live from GitHub", true);
+    setSync(true);
   }
 
   async function init() {
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 3; i++) {
       const s = document.createElement("div");
-      s.className = "skeleton";
+      s.className = "placeholder";
       grid.append(s);
     }
     const hadSnapshot = await loadSnapshot();
@@ -276,8 +277,8 @@
       await syncLive();
     } catch (e) {
       if (!hadSnapshot) {
-        grid.innerHTML = `<p class="muted">Couldn't load projects right now. Browse them on <a class="accent" href="https://github.com/${USER}?tab=repositories">GitHub</a>.</p>`;
-        setSync("offline", false);
+        grid.innerHTML = `<p class="section__lead">Couldn't load projects right now. Browse them on <a href="https://github.com/${USER}?tab=repositories">GitHub</a>.</p>`;
+        syncEl.textContent = "Offline";
       }
     }
   }
