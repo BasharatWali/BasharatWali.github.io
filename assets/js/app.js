@@ -75,10 +75,13 @@
 
   function categorize(repo, readmeTitle) {
     const hay = norm([repo.name, repo.description, readmeTitle, (repo.topics || []).join(" ")].join(" "));
+    // The category with the most keyword hits wins; ties go to the earlier one in config.json
+    let best = null, bestHits = 0;
     for (const cat of rules.categories || []) {
-      if (cat.keywords.some((k) => hay.includes(norm(k)))) return cat.name;
+      const hits = cat.keywords.filter((k) => hay.includes(norm(k))).length;
+      if (hits > bestHits) { best = cat.name; bestHits = hits; }
     }
-    return rules.default_category || "Projects";
+    return best || rules.default_category || "Projects";
   }
 
   function isPublished(repo) {

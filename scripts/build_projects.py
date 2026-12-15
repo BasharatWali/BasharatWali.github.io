@@ -126,11 +126,13 @@ def parse_readme(markdown, repo):
 def categorize(repo, readme_title):
     haystack = " ".join([repo["name"], repo.get("description") or "", readme_title or "", " ".join(repo.get("topics", []))])
     haystack = " " + re.sub(r"[^a-z0-9]+", " ", haystack.lower()) + " "
+    # The category with the most keyword hits wins; ties go to the earlier one in config.json
+    best, best_hits = None, 0
     for category in CONFIG.get("categories", []):
-        for keyword in category["keywords"]:
-            if f" {re.sub(r'[^a-z0-9]+', ' ', keyword.lower()).strip()} " in haystack:
-                return category["name"]
-    return CONFIG.get("default_category", "Projects")
+        hits = sum(f" {re.sub(r'[^a-z0-9]+', ' ', k.lower()).strip()} " in haystack for k in category["keywords"])
+        if hits > best_hits:
+            best, best_hits = category["name"], hits
+    return best or CONFIG.get("default_category", "Projects")
 
 
 def pretty_name(name):

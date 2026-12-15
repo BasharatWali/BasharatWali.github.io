@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27T08:12:25Z",
+  "generated_at": "2026-12-15T00:33:12Z",
   "user": "BasharatWali",
   "rules": {
     "exclude": [],
@@ -17,8 +17,6 @@
           "gpt",
           "llama",
           "codellama",
-          "transformer",
-          "transformers",
           "rag",
           "chatbot",
           "language model",
@@ -49,7 +47,9 @@
           "clinical",
           "disease",
           "brain",
-          "healthcare"
+          "healthcare",
+          "parkinsons",
+          "ppmi"
         ]
       },
       {
@@ -113,7 +113,7 @@
       "language": "Jupyter Notebook",
       "stars": 0,
       "created_at": "2026-11-26T10:06:42Z",
-      "pushed_at": "2026-11-26T12:31:38Z",
+      "pushed_at": "2026-12-07T22:03:31Z",
       "featured": true,
       "order": 1
     },
@@ -282,17 +282,23 @@
       "homepage": null,
       "title": "PD-SliceLeak",
       "summary": "Slice-level leakage and sex shortcuts in 2D MRI classification of Parkinson's disease",
-      "image": null,
+      "image": "https://raw.githubusercontent.com/BasharatWali/PD-SliceLeak/main/results/accuracy.png",
       "image_fit": "cover",
       "image_bg": null,
       "category": "Medical imaging",
       "highlight": null,
       "result": null,
-      "tags": [],
-      "language": null,
+      "tags": [
+        "data leakage",
+        "deep learning",
+        "mri",
+        "parkinsons disease",
+        "ppmi"
+      ],
+      "language": "Jupyter Notebook",
       "stars": 0,
       "created_at": "2026-11-26T20:50:53Z",
-      "pushed_at": "2026-11-26T21:00:49Z",
+      "pushed_at": "2026-12-15T00:26:19Z",
       "featured": false,
       "order": null
     }
